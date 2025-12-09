@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Don Jero | Asadero & Tlayudas</title>
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --rojo-donjero: #e30613;
+            --rojo-oscuro: #b00011;
+            --negro-fondo: #050505;
+            --blanco: #ffffff;
+            --gris-oscuro: #cccccc;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top, #2b0005 0%, #050505 50%, #000000 100%);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* NAVBAR */
+        header { position: sticky; top: 0; z-index: 50; }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.8rem;
+            background: rgba(0, 0, 0, 0.88);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            color: var(--blanco);
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .navbar-logo img {
+            height: 48px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .navbar-logo h1 {
+            font-family: "Bebas Neue", system-ui, sans-serif;
+            letter-spacing: 2px;
+            font-size: 1.8rem;
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .navbar-nav a {
+            position: relative;
+            padding-bottom: 0.15rem;
+            color: #f5f5f5;
+        }
+
+        .navbar-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background-color: var(--rojo-donjero);
+            transition: width 0.2s ease;
+        }
+
+        .navbar-nav a:hover::after { width: 100%; }
+
+        /* HERO */
+        .hero {
+            padding: 3.5rem 1.8rem 3rem;
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 2.7rem;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-family: "Bebas Neue", system-ui, sans-serif;
+            font-size: clamp(3rem, 4vw, 3.8rem);
+            letter-spacing: 3px;
+            color: var(--blanco);
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-text h3 {
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffb3b3;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text p {
+            max-width: 32rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #e8e8e8;
+        }
+
+        .hero-text p.en {
+            font-size: 0.9rem;
+            color: #bbbbbb;
+            margin-bottom: 1.3rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 999px;
+            padding: 0.35rem 0.9rem;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #f8f8f8;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .btn-primary,
+        .btn-outline,
+        .btn-ghost {
+            border-radius: 999px;
+            padding: 0.7rem 1.6rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4b4b, #b3000f);
+            color: var(--blanco);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-primary:hover { filter: brightness(1.07); }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #f5f5f5;
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-outline:hover { background-color: rgba(255, 255, 255, 0.08); }
+
+        .btn-ghost {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffbdbd;
+            border-color: rgba(255, 189, 189, 0.4);
+        }
+
+        .btn-ghost:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-card {
+            background: radial-gradient(circle at top left, #ff5050 0%, #b3000f 40%, #260000 100%);
+            color: var(--blanco);
+            border-radius: 1.7rem;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("img/fuego-textura.png"); /* opcional */
+            background-size: cover;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .hero-card-inner { position: relative; z-index: 1; }
+
+        .hero-card-logo {
+            width: 100%;
+            border-radius: 1.2rem;
+            background-color: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-card-logo img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .hero-card p { font-size: 0.9rem; margin-bottom: 0.55rem; }
+        .hero-card .tagline {
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-card ul {
+            list-style: none;
+            margin-bottom: 0.9rem;
+            font-size: 0.86rem;
+        }
+
+        .hero-card li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-card-contact {
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding-top: 0.6rem;
+            font-size: 0.82rem;
+        }
+
+        .hero-card-contact div {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        /* SECCIONES */
+        main {
+            padding: 2.5rem 1.8rem 3.4rem;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        section { margin-bottom: 3rem; }
+
+        .section-title {
+            font-family: "Bebas Neue", system-ui, sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            color: var(--blanco);
+            margin-bottom: 0.15rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.92rem;
+            color: #c1c1c1;
+            margin-bottom: 1.4rem;
+        }
+
+        .section-subtitle.en {
+            font-size: 0.86rem;
+            color: #a2a2a2;
+        }
+
+        /* MENÚ PRINCIPAL (LINK A SUBPÁGINAS) */
+        .menu-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.7rem;
+        }
+
+        .menu-card-link {
+            background: radial-gradient(circle at top left, #ff4c4c 0%, #b3000f 40%, #3a0000 100%);
+            color: var(--blanco);
+            border-radius: 1.6rem;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card-link::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("img/fuego-textura.png"); /* opcional */
+            background-size: cover;
+            opacity: 0.18;
+            pointer-events: none;
+        }
+
+        .menu-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-card-title {
+            font-family: "Bebas Neue", system-ui, sans-serif;
+            font-size: 1.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.1rem;
+        }
+
+        .menu-card-title span.en {
+            font-size: 1.25rem;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .menu-card-sub {
+            font-size: 0.9rem;
+            opacity: 0.95;
+            margin-bottom: 0.2rem;
+        }
+
+        .menu-card-sub.en {
+            font-size: 0.84rem;
+            opacity: 0.9;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-card-items {
+            font-size: 0.82rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .menu-card-items span {
+            display: inline-block;
+            margin-right: 0.4rem;
+        }
+
+        .menu-card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            border-radius: 999px;
+            padding: 0.5rem 1.25rem;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            font-size: 0.88rem;
+            font-weight: 700;
+            background-color: rgba(0, 0, 0, 0.18);
+        }
+
+        .menu-card-link:hover .menu-card-btn {
+            background-color: var(--blanco);
+            color: var(--rojo-donjero);
+        }
+
+        /* DELIVERY / CONTACTO */
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 1.8rem;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: paso;
+            font-size: 0.9rem;
+            color: #e6e6e6;
+        }
+
+        .steps li {
+            counter-increment: paso;
+            margin-bottom: 0.7rem;
+            display: flex;
+            gap: 0.55rem;
+        }
+
+        .steps span.step-number {
+            background-color: var(--rojo-donjero);
+            color: var(--blanco);
+            border-radius: 999px;
+            padding: 0.15rem 0.55rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .steps .en {
+            font-size: 0.83rem;
+            color: #bcbcbc;
+        }
+
+        .contact-card {
+            background: radial-gradient(circle at top, #ff4b4b 0%, #750009 55%, #1a0002 100%);
+            color: var(--blanco);
+            border-radius: 1.3rem;
+            padding: 1.3rem 1.2rem;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-card h3 span.en {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .contact-row i { color: #ffe3e3; }
+
+        .contact-row span.en {
+            display: block;
+            font-size: 0.78rem;
+            opacity: 0.9;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            border-radius: 999px;
+            padding: 0.55rem 1.25rem;
+            background-color: #25d366;
+            color: var(--blanco);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 0.9rem;
+        }
+
+        .whatsapp-btn:hover { filter: brightness(1.07); }
+
+        footer {
+            background-color: #000000;
+            color: #aaaaaa;
+            padding: 1.5rem 1.8rem 1.3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p span.en {
+            display: block;
+            font-size: 0.78rem;
+            color: #888888;
+        }
+
+        /* MAPA */
+        .map-section {
+            margin-bottom: 0;
+        }
+
+        .map-wrapper {
+            margin-top: 0.9rem;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        iframe {
+            display: block;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                padding-top: 2.6rem;
+            }
+            .hero-image-wrapper { order: -1; }
+            .delivery-grid { grid-template-columns: minmax(0, 1fr); }
+            .navbar-nav { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-card { max-width: 100%; }
+            main { padding-inline: 1.2rem; }
+            .hero { padding-inline: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+    <div class="navbar-logo">
+        <a href="index.html" style="display:flex;align-items:center;gap:0.75rem;">
+            <img src="img/LogoDonJero.png" alt="Logo Don Jero">
+            <h1>DON JERO</h1>
+        </a>
+    </div>
+    <div class="navbar-nav">
+        <a href="index.html">Inicio / Home</a>
+        <a href="practica1/practica1.html">Parrilladas / Grill platters</a>
+        <a href="Practica2/practica2.html">Tlayudas / Tlayudas</a>
+        <a href="practica3/practica3d.html">Carnes / Meats</a>
+    </div>
+</nav>
+</header>
+
+<section id="inicio" class="hero">
+    <div class="hero-text">
+        <h2>ASADERO & TLAYUDAS</h2>
+        <h3>El sabor auténtico de Bahías de Huatulco / The authentic flavor of Bahías de Huatulco</h3>
+
+        <p>
+            En Don Jero encontrarás carnes asadas al momento, tlayudas crujientes y un ambiente relajado
+            para disfrutar con familia y amigos.
+        </p>
+        <p class="en">
+            At Don Jero you will find freshly grilled meats, crispy tlayudas and a relaxed atmosphere
+            to enjoy with family and friends.
+        </p>
+
+        <div class="hero-badges">
+            <span class="hero-badge">🔥 Carnes asadas al momento / Freshly grilled meats</span>
+            <span class="hero-badge">🌮 Tlayudas llenas de sabor / Flavorful tlayudas</span>
+            <span class="hero-badge">🚚 Envío GRATIS en la zona / Free delivery in the area</span>
+        </div>
+
+        <div class="hero-actions">
+            <a href="#menu" class="btn-primary">
+                <i class="bi bi-journal-text"></i>
+                Menú / Menu
+            </a>
+            <a href="#domicilio" class="btn-outline">
+                <i class="bi bi-whatsapp"></i>
+                Domicilio / Delivery
+            </a>
+            <a href="carnes.html" class="btn-ghost">
+                <i class="bi bi-fire"></i>
+                Carnes / Meats
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+        <div class="hero-card">
+            <div class="hero-card-inner">
+                <div class="hero-card-logo">
+                    <img src="img/LogoDonJero.png" alt="Logo Don Jero">
+                </div>
+                <p class="tagline">
+                    ¡De lo bueno, lo mejor! / Only the best of the best!
+                </p>
+                <p>Página · Restaurante · Servicio de comida a domicilio.</p>
+                <p class="en">Page · Restaurant · Home-delivery food service.</p>
+                <ul>
+                    <li>🥩 Parrilladas con diferentes cortes de carne. / Grill platters with assorted cuts.</li>
+                    <li>🌮 Tlayudas en varias presentaciones. / Tlayudas in several styles.</li>
+                    <li>🥤 Bebidas y postres para completar tu antojo. / Drinks and desserts to complete your meal.</li>
+                </ul>
+                <div class="hero-card-contact">
+                    <div>
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>Bahías de Huatulco, Huatulco, Oaxaca, México</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-telephone-fill"></i>
+                        <span>Tel: 958 144 7977</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>asaderoytlayudasdonjero@gmail.com</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-facebook"></i>
+                        <span>/asaderoytlayudasdonjero</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main>
+    <!-- MENÚ PRINCIPAL (LINK A SUBPÁGINAS) -->
+    <section id="menu">
+        <h2 class="section-title">MENÚ DON JERO / DON JERO MENU</h2>
+        <p class="section-subtitle">
+            Elige entre nuestras Parrilladas Don Jero o las clásicas Tlayudas Don Jero.
+        </p>
+        <p class="section-subtitle en">
+            Choose between our Don Jero Grill Platters and our classic Don Jero Tlayudas.
+        </p>
+
+        <div class="menu-overview">
+            <a href="practica1/practica1.html" class="menu-card-link">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">
+                        PARRILLADAS DON JERO
+                        <span class="en">DON JERO GRILL PLATTERS</span>
+                    </h3>
+                    <p class="menu-card-sub">
+                        Elige tu estilo, tamaño y carnes favoritas.
+                    </p>
+                    <p class="menu-card-sub en">
+                        Pick your style, platter size and favorite meats.
+                    </p>
+                    <p class="menu-card-items">
+                        <span>• Asada Tradicional</span>
+                        <span>• Asada Maestra</span>
+                        <span>• Complementos incluidos</span>
+                    </p>
+                    <span class="menu-card-btn">
+                        Ver parrilladas / View platters
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+
+            <a href="Practica2/practica2.html" class="menu-card-link">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">
+                        TLAYUDAS DON JERO
+                        <span class="en">DON JERO TLAYUDAS</span>
+                    </h3>
+                    <p class="menu-card-sub">
+                        Elige tu tlayuda favorita.
+                    </p>
+                    <p class="menu-card-sub en">
+                        Choose your favorite tlayuda style.
+                    </p>
+                    <p class="menu-card-items">
+                        <span>• Extendida</span>
+                        <span>• Sencilla</span>
+                        <span>• Con carne</span>
+                        <span>• Carne extra</span>
+                    </p>
+                    <span class="menu-card-btn">
+                        Ver tlayudas / View tlayudas
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+
+            <a href="practica3/practica3d.html" class="menu-card-link">
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">
+                        CARNES DON JERO
+                        <span class="en">DON JERO MEATS</span>
+                    </h3>
+                    <p class="menu-card-sub">
+                        Conoce cada tipo de carne de nuestro menú.
+                    </p>
+                    <p class="menu-card-sub en">
+                        Learn about each meat cut used in our dishes.
+                    </p>
+                    <p class="menu-card-items">
+                        <span>• Res / Beef</span>
+                        <span>• Cerdo / Pork</span>
+                        <span>• Tripa / Tripe</span>
+                        <span>• Embutidos / Sausages</span>
+                    </p>
+                    <span class="menu-card-btn">
+                        Ver carnes / View meats
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- SERVICIO A DOMICILIO -->
+    <section id="domicilio">
+        <h2 class="section-title">SERVICIO A DOMICILIO / HOME DELIVERY</h2>
+        <p class="section-subtitle">
+            Disfruta tus tlayudas y parrilladas sin salir de casa. Servicio a domicilio GRATIS
+            en la zona de Bahías de Huatulco.
+        </p>
+        <p class="section-subtitle en">
+            Enjoy your tlayudas and grill platters at home. Free delivery within the Bahías de Huatulco area.
+        </p>
+
+        <div class="delivery-grid">
+            <div>
+                <ul class="steps">
+                    <li>
+                        <span class="step-number">1</span>
+                        <div>
+                            Revisa nuestro menú de parrilladas, tlayudas o carnes.
+                            <div class="en">Check our menu: platters, tlayudas or meats.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-number">2</span>
+                        <div>
+                            Llama o mándanos un mensaje al número oficial.
+                            <div class="en">Call us or send a message to our official number.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-number">3</span>
+                        <div>
+                            Confirma tu dirección y forma de pago.
+                            <div class="en">Confirm your address and payment method.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-number">4</span>
+                        <div>
+                            Recibe tu pedido.
+                            <div class="en">Receive your order.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="contact-card">
+                <h3>
+                    Haz tu pedido / Place your order
+                    <span class="en">Contact & Delivery Info</span>
+                </h3>
+
+                <div class="contact-row">
+                    <i class="bi bi-telephone-fill"></i>
+                    <div>
+                        <span>Teléfono: 958 144 7977</span>
+                        <span class="en">Phone: +52 958 144 7977</span>
+                    </div>
+                </div>
+
+                <div class="contact-row">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <div>
+                        <span>Zona: Bahías de Huatulco, Huatulco, Oaxaca.</span>
+                        <span class="en">Area: Bahías de Huatulco, Huatulco, Oaxaca, Mexico.</span>
+                    </div>
+                </div>
+
+               
+
+                <div class="contact-row">
+                    <i class="bi bi-envelope-fill"></i>
+                    <div>
+                        <span>Correo: asaderoytlayudasdonjero@gmail.com</span>
+                        <span class="en">Email: asaderoytlayudasdonjero@gmail.com</span>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/5219581447977" target="_blank" class="whatsapp-btn">
+                    <i class="bi bi-whatsapp"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO + MAPA -->
+    <section id="contacto" class="map-section">
+        <h2 class="section-title">UBICACIÓN Y CONTACTO / LOCATION & CONTACT</h2>
+        <p class="section-subtitle">
+            Nos encuentras en Bahías de Huatulco, Oaxaca, México.
+        </p>
+        <p class="section-subtitle en">
+            You can find us in Bahías de Huatulco, Oaxaca, Mexico.
+        </p>
+
+        <p style="font-size:0.9rem; color:#e0e0e0;">
+            <strong>Dirección aproximada:</strong> Bahías de Huatulco, Huatulco, Oaxaca, México.  
+            <br>
+            <strong>Teléfono / Phone:</strong> 958 144 7977  
+            <br>
+            <strong>Facebook:</strong>
+            <a href="https://www.facebook.com/asaderoytlayudasdonjero" target="_blank">
+                @asaderoytlayudasdonjero
+            </a>
+        </p>
+
+       <div class="map-wrapper">
+    <iframe
+        src="https://www.google.com/maps?q=QV9G+3PV+Don+Jero+Asadero+y+Tlayudas,+70988+Crucecita,+Oax.&output=embed"
+        width="100%" height="320" style="border:0;"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+    </section>
+</main>
+
+<footer>
+    <p>
+        © Don Jero – Asadero & Tlayudas. Bahías de Huatulco, Oaxaca, México.
+        <span class="en">© Don Jero – Grill & Tlayudas. Bahías de Huatulco, Oaxaca, Mexico.</span>
+    </p>
+</footer>
+
+</body>
+</html>

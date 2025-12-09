@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carnes Don Jero</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --rojo-donjero: #e30613;
+            --rojo-oscuro: #b00011;
+            --negro-fondo: #050505;
+            --blanco: #ffffff;
+            --gris-oscuro: #cccccc;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top, #2b0005 0%, #050505 50%, #000000 100%);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        header { position: sticky; top: 0; z-index: 50; }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.8rem;
+            background: rgba(0, 0, 0, 0.88);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            color: var(--blanco);
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .navbar-logo img {
+            height: 42px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .navbar-logo h1 {
+            font-family: "Bebas Neue", system-ui, sans-serif;
+            letter-spacing: 2px;
+            font-size: 1.6rem;
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .navbar-nav a {
+            position: relative;
+            padding-bottom: 0.15rem;
+            color: #f5f5f5;
+        }
+
+        .navbar-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background-color: var(--rojo-donjero);
+            transition: width 0.2s ease;
+        }
+
+        .navbar-nav a:hover::after,
+        .navbar-nav a.active::after { width: 100%; }
+
+        .btn-outline {
+            border-radius: 999px;
+            padding: 0.7rem 1.6rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: transparent;
+            color: #f5f5f5;
+        }
+
+        .btn-outline:hover { background-color: rgba(255, 255, 255, 0.08); }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.6rem 1.8rem 3.4rem;
+        }
+
+        section { margin-bottom: 2.5rem; }
+
+        .page-title {
+            font-family: "Bebas Neue", system-ui, sans-serif;
+            font-size: 2.4rem;
+            letter-spacing: 2px;
+            color: var(--blanco);
+            margin-bottom: 0.1rem;
+        }
+
+        .page-title span.en {
+            display: block;
+            font-size: 1.3rem;
+            color: #c1c1c1;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle.en {
+            font-size: 0.88rem;
+            color: #a1a1a1;
+            margin-bottom: 1.6rem;
+        }
+
+        .meats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.3rem;
+        }
+
+        .meat-card {
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 1.3rem;
+            padding: 1rem 1.1rem 1.1rem;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7);
+            color: #f2f2f2;
+        }
+
+        .meat-name {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 0.1rem;
+            color: #ffe3e3;
+        }
+
+        .meat-type {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.45rem;
+            color: #ffbdbd;
+        }
+
+        .meat-desc {
+            font-size: 0.86rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .meat-desc.en {
+            font-size: 0.8rem;
+            color: #d0d0d0;
+        }
+
+        .meat-photo {
+            margin-top: 0.7rem;
+            border-radius: 1rem;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px dashed rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            text-align: center;
+            color: #f5f5f5;
+        }
+
+        .meat-photo span {
+            display: block;
+            font-size: 0.78rem;
+            color: #cccccc;
+        }
+
+        .legend {
+            font-size: 0.8rem;
+            color: #d0d0d0;
+            margin-top: 1.4rem;
+        }
+
+        .legend span.en {
+            display: block;
+            margin-top: 0.1rem;
+            color: #b5b5b5;
+        }
+
+        footer {
+            background-color: #000000;
+            color: #aaaaaa;
+            padding: 1.5rem 1.8rem 1.3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer span.en {
+            display: block;
+            font-size: 0.78rem;
+        }
+
+        @media (max-width: 800px) {
+            .navbar-nav { display: none; }
+            main { padding-inline: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="navbar-logo">
+        <a href="../index.html" style="display:flex;align-items:center;gap:0.75rem;">
+            <img src="img/LogoDonJero.png" alt="Logo Don Jero">
+            <h1>DON JERO</h1>
+        </a>
+    </div>
+    <div class="navbar-nav">
+        <a href="../index.html">Inicio / Home</a>
+        <a href="../practica1/practica1.html">Parrilladas / Grill platters</a>
+        <a href="../Practica2/practica2.html">Tlayudas / Tlayudas</a>
+        <a href="../practica3/practica3d.html">Carnes / Meats</a>
+    </div>
+</nav>
+</header>
+
+<main>
+    <section>
+        <h1 class="page-title">
+            CARNES DON JERO
+            <span class="en">DON JERO MEATS</span>
+        </h1>
+        <p class="subtitle">
+            Conoce cada tipo de carne que utilizamos en nuestras parrilladas y tlayudas.
+        </p>
+        <p class="subtitle en">
+            Learn about each meat we use in our grill platters and tlayudas.
+        </p>
+    </section>
+
+    <section class="meats-grid">
+        <!-- Chorizo -->
+        <article class="meat-card">
+            <h3 class="meat-name">Chorizo</h3>
+            <p class="meat-type">Cerdo / Pork</p>
+            <p class="meat-desc">
+                Embutido sazonado a base de carne de cerdo molida, con especias y chile, ideal para la parrilla.
+            </p>
+            <p class="meat-desc en">
+                Seasoned pork sausage with spices and chili, perfect for grilling.
+            </p>
+            <div class="meat-photo">
+                Foto de chorizo aquí<br>
+                <span>Chorizo photo here</span>
+            </div>
+        </article>
+
+        <!-- Cecina blanca -->
+        <article class="meat-card">
+            <h3 class="meat-name">Cecina blanca</h3>
+            <p class="meat-type">Cerdo / Pork</p>
+            <p class="meat-desc">
+                Láminas delgadas de carne de cerdo salada y curada, sin chile, muy típica en Oaxaca.
+            </p>
+            <p class="meat-desc en">
+                Thin slices of salted, cured pork (without chili), a traditional Oaxacan cut.
+            </p>
+            <div class="meat-photo">
+                Foto de cecina blanca aquí<br>
+                <span>White cecina photo here</span>
+            </div>
+        </article>
+
+        <!-- Cecina enchilada -->
+        <article class="meat-card">
+            <h3 class="meat-name">Cecina enchilada</h3>
+            <p class="meat-type">Cerdo / Pork</p>
+            <p class="meat-desc">
+                Cecina de cerdo marinada en chiles secos y especias, con un sabor picante y ahumado.
+            </p>
+            <p class="meat-desc en">
+                Pork cecina marinated in dried chilies and spices, with a smoky and mildly spicy flavor.
+            </p>
+            <div class="meat-photo">
+                Foto de cecina enchilada aquí<br>
+                <span>Spiced cecina photo here</span>
+            </div>
+        </article>
+
+        <!-- Tasajo -->
+        <article class="meat-card">
+            <h3 class="meat-name">Tasajo</h3>
+            <p class="meat-type">Res / Beef</p>
+            <p class="meat-desc">
+                Corte delgado de carne de res salada y ligeramente secada, clásico de las tlayudas oaxaqueñas.
+            </p>
+            <p class="meat-desc en">
+                Thin, lightly dried and salted beef cut, a classic topping for Oaxacan tlayudas.
+            </p>
+            <div class="meat-photo">
+                Foto de tasajo aquí<br>
+                <span>Tasajo photo here</span>
+            </div>
+        </article>
+
+        <!-- Chuleta ahumada -->
+        <article class="meat-card">
+            <h3 class="meat-name">Chuleta ahumada</h3>
+            <p class="meat-type">Cerdo / Pork</p>
+            <p class="meat-desc">
+                Corte de lomo de cerdo con hueso, previamente curado y ahumado para dar un sabor intenso.
+            </p>
+            <p class="meat-desc en">
+                Smoked pork chop, cured and smoked to give a deep, savory flavor.
+            </p>
+            <div class="meat-photo">
+                Foto de chuleta ahumada aquí<br>
+                <span>Smoked chop photo here</span>
+            </div>
+        </article>
+
+        <!-- Chistorra -->
+        <article class="meat-card">
+            <h3 class="meat-name">Chistorra</h3>
+            <p class="meat-type">Cerdo / Pork</p>
+            <p class="meat-desc">
+                Embutido delgado de origen español, elaborado con carne de cerdo y especias, ideal para asar.
+            </p>
+            <p class="meat-desc en">
+                Thin Spanish-style pork sausage, well seasoned and great for grilling.
+            </p>
+            <div class="meat-photo">
+                Foto de chistorra aquí<br>
+                <span>Chistorra photo here</span>
+            </div>
+        </article>
+
+        <!-- Chorizo argentino -->
+        <article class="meat-card">
+            <h3 class="meat-name">Chorizo argentino</h3>
+            <p class="meat-type">Res y cerdo / Beef & Pork</p>
+            <p class="meat-desc">
+                Salchicha gruesa tipo parrillero, generalmente mezcla de res y cerdo, de sabor suave y jugoso.
+            </p>
+            <p class="meat-desc en">
+                Thick grill sausage, usually a mix of beef and pork, with a mild and juicy flavor.
+            </p>
+            <div class="meat-photo">
+                Foto de chorizo argentino aquí<br>
+                <span>Argentinian chorizo photo here</span>
+            </div>
+        </article>
+
+        <!-- Arrachera marinada -->
+        <article class="meat-card">
+            <h3 class="meat-name">Arrachera marinada</h3>
+            <p class="meat-type">Res / Beef</p>
+            <p class="meat-desc">
+                Corte de falda de res marinado con especias y cítricos, muy tierno y jugoso al asarse.
+            </p>
+            <p class="meat-desc en">
+                Marinated beef skirt steak, tender and juicy thanks to a citrus-and-spice marinade.
+            </p>
+            <div class="meat-photo">
+                Foto de arrachera aquí<br>
+                <span>Arrachera photo here</span>
+            </div>
+        </article>
+
+        <!-- Costilla marinada -->
+        <article class="meat-card">
+            <h3 class="meat-name">Costilla marinada</h3>
+            <p class="meat-type">Cerdo / Pork</p>
+            <p class="meat-desc">
+                Costillas de cerdo adobadas en marinada de la casa, perfectas para una parrillada jugosa.
+            </p>
+            <p class="meat-desc en">
+                Pork ribs marinated in our house sauce, ideal for a juicy, flavorful barbecue.
+            </p>
+            <div class="meat-photo">
+                Foto de costilla marinada aquí<br>
+                <span>Marinated ribs photo here</span>
+            </div>
+        </article>
+
+        <!-- Costilla enchilada -->
+        <article class="meat-card">
+            <h3 class="meat-name">Costilla enchilada</h3>
+            <p class="meat-type">Cerdo / Pork</p>
+            <p class="meat-desc">
+                Costilla de cerdo bañada en adobo de chiles, con un toque picante y color rojizo.
+            </p>
+            <p class="meat-desc en">
+                Pork ribs coated in chili adobo, with a mild heat and characteristic red color.
+            </p>
+            <div class="meat-photo">
+                Foto de costilla enchilada aquí<br>
+                <span>Spicy ribs photo here</span>
+            </div>
+        </article>
+
+        <!-- Tasajo especial -->
+        <article class="meat-card">
+            <h3 class="meat-name">Tasajo especial</h3>
+            <p class="meat-type">Res / Beef</p>
+            <p class="meat-desc">
+                Versión seleccionada de tasajo de res, con mejor marmoleo y sazón para un sabor más intenso.
+            </p>
+            <p class="meat-desc en">
+                Selected cut of beef tasajo, with better marbling and seasoning for a deeper flavor.
+            </p>
+            <div class="meat-photo">
+                Foto de tasajo especial aquí<br>
+                <span>Special tasajo photo here</span>
+            </div>
+        </article>
+
+        <!-- Flechas marinadas -->
+        <article class="meat-card">
+            <h3 class="meat-name">Flechas marinadas</h3>
+            <p class="meat-type">Principalmente res / Mainly beef</p>
+            <p class="meat-desc">
+                Brochetas de carne marinada en especias, pensadas para asarse rápido y quedar muy jugosas.
+            </p>
+            <p class="meat-desc en">
+                Marinated meat skewers, seasoned for quick grilling and a very juicy bite.
+            </p>
+            <div class="meat-photo">
+                Foto de flechas marinadas aquí<br>
+                <span>Skewers photo here</span>
+            </div>
+        </article>
+
+        <!-- Tripa marinada -->
+        <article class="meat-card">
+            <h3 class="meat-name">Tripa marinada</h3>
+            <p class="meat-type">Res / Beef (tripe)</p>
+            <p class="meat-desc">
+                Tripa de res limpia y marinada, dorada a la parrilla hasta quedar crujiente por fuera y suave por dentro.
+            </p>
+            <p class="meat-desc en">
+                Cleaned beef tripe, marinated and grilled until crispy outside and tender inside.
+            </p>
+            <div class="meat-photo">
+                Foto de tripa marinada aquí<br>
+                <span>Tripe photo here</span>
+            </div>
+        </article>
+    </section>
+
+    <p class="legend">
+        Nota: la procedencia del animal (res o cerdo) puede variar según el proveedor, pero estas son las
+        preparaciones tradicionales más comunes en Oaxaca.
+        <span class="en">
+            Note: animal origin (beef or pork) may vary slightly depending on the supplier, but these are the most
+            common traditional preparations in Oaxaca.
+        </span>
+    </p>
+
+    <div style="margin-top:1.5rem;">
+        <a href="../index.html" class="btn-outline">
+            <i class="bi bi-arrow-left"></i>
+            Volver al inicio / Back to home
+        </a>
+    </div>
+</main>
+
+<footer>
+    <p>
+        Carnes Don Jero · Bahías de Huatulco, Oaxaca.
+        <span class="en">Don Jero Meats · Bahías de Huatulco, Oaxaca.</span>
+    </p>
+</footer>
+
+</body>
+</html>
